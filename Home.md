@@ -24,7 +24,7 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 
 ### Phase I: Genome Assembly & Annotation
 1.  **Preprocessing:** (Not necessary for PacBio) Quality control of reads using `FastQC` and trimming/filtering with `Trimmomatic` or `Cutadapt`.
-2.  **Assembly:** Hybrid assembly of the E745 genome using `Canu` to generate a closed chromosome and circular plasmids.
+2.  **Assembly:** PacBio-only Canu assembly of the E745 genome.
 3.  **Evaluation:** Assessment of assembly quality using `QUAST` (continuity) and `BUSCO` (completeness of essential genes).
 4.  **Annotation:** Functional annotation of the assembled genome using `Prokka`.
 
