@@ -24,12 +24,12 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 
 ### Phase I: Genome Assembly & Annotation
 1.  **Preprocessing:** Quality control of reads using `FastQC` and trimming/filtering with `Trimmomatic` or `Cutadapt`.
-2.  **Assembly:** Hybrid assembly of the E745 genome using `Unicycler` to generate a closed chromosome and circular plasmids.
+2.  **Assembly:** Hybrid assembly of the E745 genome using `Canu` to generate a closed chromosome and circular plasmids.
 3.  **Evaluation:** Assessment of assembly quality using `QUAST` (continuity) and `BUSCO` (completeness of essential genes).
 4.  **Annotation:** Functional annotation of the assembled genome using `Prokka`.
 
 ### Phase II: Transcriptome Analysis (RNA-seq)
-1.  **Mapping:** Aligning RNA-seq reads from both conditions to the newly assembled E745 reference genome using `Bowtie2` or `STAR`.
+1.  **Mapping:** Aligning RNA-seq reads from both conditions to the newly assembled E745 reference genome using `BWA`.
 2.  **Quantification:** Generating gene counts using `featureCounts` or `HTSeq-count`.
 3.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
 4.  **Functional Enrichment:** Analyzing the biological pathways of DE genes using `rrvgo` or similar tools.
@@ -41,9 +41,13 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 ## 5. Project Schedule (Checkpoints)
 I will follow the deadlines provided in the 2026 course syllabus:
 * **April 10:** Project plan finalized on GitHub Wiki.
+* **April 15:** Canu assembly on PacBio data
 * **April 16:** Completion of Genome Assembly and initial evaluation.
+* **April 24:** Structural Annotation. `Prokka` on the best assembly.
 * **April 28:** Completion of Structural and Functional Annotation.
+* **May 5:** Prepare genome s=index with `BWA`. Mapping of RNA-seq reads
 * **May 11:** Completion of RNA-seq read mapping.
+* **May 15:** Quantifycation & Extra Analysis
 * **May 19:** Completion of Differential Expression analysis and figure generation.
 * **May 22:** **Final Deadline** (Submission of GitHub link).
 * **May 26:** Final Presentation.
