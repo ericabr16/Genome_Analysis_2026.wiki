@@ -13,7 +13,7 @@ By reproducing and extending the authors' bioinformatic workflow, I will investi
 
 ## 3. Dataset Description
 The data is located on UPPMAX at `/proj/uppmax2026-1-61/Genome_Analysis/paper1/`.
-* **Genomic Data:** Hybrid sequencing data including Illumina short-reads (high accuracy) and PacBio/Oxford Nanopore long-reads (to resolve repetitive regions and plasmids).
+* **Genomic Data:** Sequencing of PacBio long-reads with `Canu`. Possible hybrid sequencing data including Illumina short-reads (high accuracy) and Nanopore long-reads (to resolve repetitive regions and plasmids).
 * **RNA-seq Data:** Read sets from *E. faecium* E745 grown in two conditions:
     1.  **BHI (Brain Heart Infusion):** Rich medium (Control).
     2.  **Human Serum:** Nutrient-limited environment (Treatment).
