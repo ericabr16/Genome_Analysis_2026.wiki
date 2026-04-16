@@ -23,7 +23,7 @@ The data is located on UPPMAX at `/proj/uppmax2026-1-61/Genome_Analysis/paper1/`
 Following the **Prokaryote Track** outlined in the Student Manual, the workflow is divided into three main phases:
 
 ### Phase I: Genome Assembly & Annotation
-1.  **Preprocessing:** Quality control of reads using `FastQC` and trimming/filtering with `Trimmomatic` or `Cutadapt`.
+1.  **Preprocessing:** (Not necessary for PacBio) Quality control of reads using `FastQC` and trimming/filtering with `Trimmomatic` or `Cutadapt`.
 2.  **Assembly:** Hybrid assembly of the E745 genome using `Canu` to generate a closed chromosome and circular plasmids.
 3.  **Evaluation:** Assessment of assembly quality using `QUAST` (continuity) and `BUSCO` (completeness of essential genes).
 4.  **Annotation:** Functional annotation of the assembled genome using `Prokka`.
@@ -36,7 +36,6 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 
 ### Phase III: Integration & Comparison
 1.  **Tn-seq Integration:** Comparing the list of upregulated genes (RNA-seq) with the essential fitness genes (Tn-seq) provided in the paper.
-2.  **Synteny/Comparative Genomics:** Using `BLAST` or `Mauve` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
 
 ## 5. Project Schedule (Checkpoints)
 I will follow the deadlines provided in the 2026 course syllabus:
@@ -52,7 +51,12 @@ I will follow the deadlines provided in the 2026 course syllabus:
 * **May 22:** **Final Deadline** (Submission of GitHub link).
 * **May 26:** Final Presentation.
 
-## 6. Computational Resources & Reproducibility
+## 6. Potential Future Analyses for Project Extension:
+* **Hybrid Comparison:** Run SPAdes using both Illumina and Nanopore reads to compare the contiguity of a hybrid assembly versus the PacBio-only Canu assembly.
+* **Resistome Mapping:** Identifying antibiotic resistance genes using the Illumina reads to "polish" the Canu assembly.
+* **Synteny/Comparative Genomics:** Using `BLAST` or `Mauve` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
+
+## 7. Computational Resources & Reproducibility
 * **Platform:** All analyses will be conducted on the **UPPMAX** cluster (Snowy/Rackham).
 * **Data Management:** Raw data will be accessed via symbolic links (`ln -s`) to save space. Work will be stored in `/proj/uppmax2026-1-61/nobackup/work/[my_user]`.
 * **Scripts:** All SLURM sbatch scripts and R scripts will be documented in the `scripts/` directory of this repository to ensure full reproducibility.
