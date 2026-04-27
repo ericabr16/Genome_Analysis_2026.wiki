@@ -51,7 +51,7 @@ The primary chromosome was successfully assembled into a single 2.76 Mb contig. 
 
 The quality and continuity of the *Enterococcus faecium* E745 de novo assembly were evaluated using **QUAST v5.3.0**. The results confirm a high-quality draft genome with excellent chromosomal continuity.
 
-## 📊 Assembly Metrics Summary
+## Assembly Metrics Summary
 
 The following statistics summarize the assembly performance based on contigs of size ≥ 500 bp.
 
