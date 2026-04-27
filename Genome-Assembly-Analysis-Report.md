@@ -1,0 +1,58 @@
+# Genome Assembly Analysis Report: E. coli E745
+
+## Executive Summary
+This document outlines the de novo assembly of the E. coli E745 genome using PacBio long-read sequencing data. The assembly was performed on the UPPMAX Pelle cluster using the Canu assembler. The process resulted in a high-quality draft genome consisting of 10 contigs, including a dominant chromosome-sized fragment and three circularized elements.
+
+## 1. Methodology and Computational Environment
+The assembly utilized Canu v2.3, which employs an Overlap-Layout-Consensus (OLC) algorithm specifically optimized for high-error long-read data.
+
+### 1.1 Hardware and Software Configuration
+* **System:** UPPMAX (Pelle Cluster)
+* **Resource Manager:** SLURM
+* **Memory Allocation:** 30 GB
+* **Processor Threads:** 4
+* **Walltime:** 03:00:00 (Actual runtime: ~01:10:00)
+* **Software Dependencies:** * Canu/2.3-GCCcore-13.3.0-Java-17
+    * SAMtools/1.22.1-GCC-13.3.0
+
+### 1.2 Pipeline Parameters
+The assembly was initiated with a genome size estimate of 2.8 Mb. To ensure compatibility with the cluster environment and bypass non-essential dependency issues, the following flags were applied:
+* `genomeSize=2.8m`
+* `-pacbio`: Input format for raw PacBio reads.
+* `useGrid=false`: Forces local execution within the allocated SLURM node.
+* `bamOutput=false`: Disables optional BAM file generation to streamline the consensus phase.
+
+## 2. Assembly Workflow
+The pipeline followed three distinct automated phases:
+1. **Correction:** All-to-all read overlapping to generate high-accuracy corrected sequences.
+2. **Trimming:** Removal of low-quality ends and adapter contamination.
+3. **Unitigging/Assembly:** Calculation of the final layout and generation of consensus sequences.
+
+## 3. Results and Metrics
+The assembly successfully resolved the genome into 10 discrete contigs. Total assembly length is approximately 3.1 Mb, closely aligning with the biological expectations for this species.
+
+### 3.1 Key Assembly Statistics
+* **Total Number of Contigs:** 10
+* **Total Assembly Length:** ~3,118,285 bp
+* **Largest Contig (tig00000001):** 2,762,475 bp
+* **Mean Read Coverage (tig00000001):** 10,775x
+* **N50:** ~2.76 Mb
+
+### 3.2 Contig Analysis
+The primary chromosome was successfully assembled into a single 2.76 Mb contig. Additionally, three smaller contigs were identified as circular by the assembler, indicating the presence of extrachromosomal plasmids.
+
+| Contig ID | Length (bp) | Read Coverage | Suggested Topology |
+| :--- | :--- | :--- | :--- |
+| tig00000001 | 2,762,475 | 10,775 | Linear (Chromosome) |
+| tig00000002 | 199,382 | 580 | Linear |
+| tig00000005 | 40,013 | 124 | Circular (Plasmid) |
+| tig00000007 | 16,044 | 9 | Circular (Plasmid) |
+| tig00000008 | 15,428 | 21 | Circular (Plasmid) |
+
+## 4. Technical Observations
+Initialization errors regarding the SAMtools environment were resolved by utilizing the exact module naming convention (SAMtools vs samtools) and ensuring GCC version compatibility. The application of `bamOutput=false` proved effective in bypassing local configuration issues without compromising the integrity of the FASTA output.
+
+## 5. Future Directions
+* Validation of assembly completeness via BUSCO or QUAST.
+* Functional annotation of the 10 contigs using Prokka.
+* Comparison of identified plasmid sequences against known databases for resistance gene screening.
