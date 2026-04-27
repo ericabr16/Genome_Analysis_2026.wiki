@@ -47,11 +47,11 @@ The primary chromosome was successfully assembled into a single 2.76 Mb contig. 
 | tig00000007 | 16,044 | 9 | Circular (Plasmid) |
 | tig00000008 | 15,428 | 21 | Circular (Plasmid) |
 
-# Genome Assembly Evaluation (QUAST)
+## Genome Assembly Evaluation (QUAST)
 
 The quality and continuity of the *Enterococcus faecium* E745 de novo assembly were evaluated using **QUAST v5.3.0**. The results confirm a high-quality draft genome with excellent chromosomal continuity.
 
-## Assembly Metrics Summary
+### Assembly Metrics Summary
 
 The following statistics summarize the assembly performance based on contigs of size ≥ 500 bp.
 
@@ -75,15 +75,6 @@ Initial genome size estimates for *E. faecium* are typically between 2.6 Mb and 
 
 ### Data Integrity
 The value of **0.00 N's per 100 kbp** indicates a "clean" assembly with no ambiguous bases or internal gaps in the consensus sequence, which is a common advantage of high-coverage PacBio long-read data processed through the Canu pipeline.
-
-## Execution Details
-The evaluation was performed on the UPPMAX cluster using the following commands:
-
-```bash
-module load QUAST/5.3.0-gfbf-2024a
-
-quast.py /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/output/E745_assembly.contigs.fasta \
-         -o /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/quast_results
 
 ## 4. Technical Observations
 Initialization errors regarding the SAMtools environment were resolved by utilizing the exact module naming convention (SAMtools vs samtools) and ensuring GCC version compatibility. The application of `bamOutput=false` proved effective in bypassing local configuration issues without compromising the integrity of the FASTA output.
