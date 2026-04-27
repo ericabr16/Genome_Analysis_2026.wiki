@@ -56,3 +56,33 @@ Initialization errors regarding the SAMtools environment were resolved by utiliz
 * Validation of assembly completeness via BUSCO or QUAST.
 * Functional annotation of the 10 contigs using Prokka.
 * Comparison of identified plasmid sequences against known databases for resistance gene screening.
+
+## 6. SLURM
+
+#!/bin/bash
+
+#SBATCH -A uppmax2026-1-61
+
+#SBATCH -M pelle
+
+#SBATCH -n 4
+
+#SBATCH -t 03:00:00
+
+#SBATCH -J canu_embr16
+
+#SBATCH --mem=30G
+
+#SBATCH -o /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/canu_%j.out
+
+#SBATCH -e /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/canu_%j.err
+
+module load canu/2.3-GCCcore-13.3.0-Java-17
+
+module load SAMtools/1.22.1-GCC-13.3.0
+
+canu -p E745_assembly -d /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/output \ genomeSize=2.8m \
+useGrid=false \
+bamOutput=false \
+-pacbio /proj/uppmax2026-1-61/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/*.fastq.gz \
+     maxThreads=4 maxMemory=30g
