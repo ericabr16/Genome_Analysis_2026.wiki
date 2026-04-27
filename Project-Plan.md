@@ -1,4 +1,4 @@
-# Project Plan: Genome and Transcriptome Analysis of *Enterococcus faecium* E745
+# Genome and Transcriptome Analysis of *Enterococcus faecium* E745
 
 ## 1. Introduction
 This project focuses on the re-analysis of the genomic and transcriptomic data of *Enterococcus faecium* strain E745, a vancomycin-resistant clinical isolate. The original study by Zhang et al. (2017) aimed to identify fitness determinants that allow this pathogen to survive and thrive in human serum, a nutrient-poor environment, compared to rich laboratory media (BHI). 
