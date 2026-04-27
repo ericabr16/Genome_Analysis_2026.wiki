@@ -1,5 +1,3 @@
-# Genome Assembly Analysis Report: E. faecium E745
-
 ## Executive Summary
 This document outlines the de novo assembly of the E. coli E745 genome using PacBio long-read sequencing data. The assembly was performed on the UPPMAX Pelle cluster using the Canu assembler. The process resulted in a high-quality draft genome consisting of 10 contigs, including a dominant chromosome-sized fragment and three circularized elements.
 
