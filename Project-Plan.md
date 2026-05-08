@@ -29,7 +29,7 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 4.  **Annotation:** Functional annotation of the assembled genome using `Prokka`.
 
 ### Phase II: Transcriptome Analysis (RNA-seq)
-1. * **Synteny/Comparative Genomics:** Using `BLAST` or `Mauve` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
+1.  **Synteny/Comparative Genomics:** Using `BLAST` or `Mauve` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
 2.  **Mapping:** Aligning RNA-seq reads from both conditions to the newly assembled E745 reference genome using `BWA`.
 3.  **Quantification:** Generating gene counts using `featureCounts` or `HTSeq-count`.
 4.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
