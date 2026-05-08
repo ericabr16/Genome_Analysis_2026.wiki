@@ -76,15 +76,35 @@ Initial genome size estimates for *E. faecium* are typically between 2.6 Mb and 
 ### Data Integrity
 The value of **0.00 N's per 100 kbp** indicates a "clean" assembly with no ambiguous bases or internal gaps in the consensus sequence, which is a common advantage of high-coverage PacBio long-read data processed through the Canu pipeline.
 
-## 4. Technical Observations
-Initialization errors regarding the SAMtools environment were resolved by utilizing the exact module naming convention (SAMtools vs samtools) and ensuring GCC version compatibility. The application of `bamOutput=false` proved effective in bypassing local configuration issues without compromising the integrity of the FASTA output.
+## 4. Genoma Annotation with Prokka
+The final assembly was annotated using **Prokka v1.14.5**. The annotation successfully identified the coding sequences and RNA components of the *E. faecium* E745 genome.
 
-## 5. Future Directions
-* Validation of assembly completeness via BUSCO or QUAST.
-* Functional annotation of the 10 contigs using Prokka.
-* Comparison of identified plasmid sequences against known databases for resistance gene screening.
+## Summary Statistics
+| Feature | Count |
+| :--- | :--- |
+| **Total Bases** | 3,115,034 |
+| **Contigs** | 10 |
+| **CDS (Protein Coding)** | 3,093 |
+| **tRNA** | 70 |
+| **tmRNA** | 1 |
 
-## 6. SLURM
+## Antibiotic Resistance Profile
+Analysis of the annotation reveals that *E. faecium* E745 is a **Vancomycin-Resistant Enterococcus (VRE)**. A VanA-type resistance cluster was identified on **tig00000005**, containing the following key genes:
+
+* **vanA**: Vancomycin/teicoplanin A-type resistance protein.
+* **vanH**: D-specific alpha-keto acid dehydrogenase.
+* **vanX**: D-alanyl-D-alanine dipeptidase.
+
+The presence of multiple copies of the `vanA` operon suggests the resistance elements may be associated with mobile genetic elements (transposons) located on a plasmid.
+
+## Command Used
+```bash
+prokka --outdir /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/annotation \
+       --prefix E745_annotated \
+       --cpus 4 \
+       /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/output/E745_assembly.contigs.fasta
+
+## 5. SLURM
 
 #!/bin/bash
 
