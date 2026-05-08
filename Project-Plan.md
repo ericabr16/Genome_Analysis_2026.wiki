@@ -31,9 +31,10 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 ### Phase II: Transcriptome Analysis (RNA-seq)
 1.  **Synteny/Comparative Genomics:** Using `BLAST` or `MamerPlot` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
 2.  **Mapping:** Aligning RNA-seq reads from both conditions to the newly assembled E745 reference genome using `BWA`.
-3.  **Quantification:** Generating gene counts using `featureCounts` or `HTSeq-count`.
-4.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
-5.  **Functional Enrichment:** Analyzing the biological pathways of DE genes using `rrvgo` or similar tools.
+3.  **Post-mapping analysis:** Using SAMtools.
+4.  **Quantification:** Generating gene counts using `HTSeq-count`.
+5.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
+6.  **Functional Enrichment:** Analyzing the biological pathways of DE genes using `rrvgo` or similar tools.
 
 ### Phase III: Integration & Comparison
 1.  **Tn-seq Integration:** Comparing the list of upregulated genes (RNA-seq) with the essential fitness genes (Tn-seq) provided in the paper.
