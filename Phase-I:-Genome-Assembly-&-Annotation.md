@@ -103,6 +103,7 @@ prokka --outdir /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/annotation \
        --prefix E745_annotated \
        --cpus 4 \
        /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/output/E745_assembly.contigs.fasta
+```
 
 ## 5. SLURM
 
