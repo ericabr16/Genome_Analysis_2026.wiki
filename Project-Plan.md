@@ -29,10 +29,11 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 4.  **Annotation:** Functional annotation of the assembled genome using `Prokka`.
 
 ### Phase II: Transcriptome Analysis (RNA-seq)
-1.  **Mapping:** Aligning RNA-seq reads from both conditions to the newly assembled E745 reference genome using `BWA`.
-2.  **Quantification:** Generating gene counts using `featureCounts` or `HTSeq-count`.
-3.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
-4.  **Functional Enrichment:** Analyzing the biological pathways of DE genes using `rrvgo` or similar tools.
+1. * **Synteny/Comparative Genomics:** Using `BLAST` or `Mauve` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
+2.  **Mapping:** Aligning RNA-seq reads from both conditions to the newly assembled E745 reference genome using `BWA`.
+3.  **Quantification:** Generating gene counts using `featureCounts` or `HTSeq-count`.
+4.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
+5.  **Functional Enrichment:** Analyzing the biological pathways of DE genes using `rrvgo` or similar tools.
 
 ### Phase III: Integration & Comparison
 1.  **Tn-seq Integration:** Comparing the list of upregulated genes (RNA-seq) with the essential fitness genes (Tn-seq) provided in the paper.
@@ -54,7 +55,6 @@ I will follow the deadlines provided in the 2026 course syllabus:
 ## 6. Potential Future Analyses for Project Extension:
 * **Hybrid Comparison:** Run SPAdes using both Illumina and Nanopore reads to compare the contiguity of a hybrid assembly versus the PacBio-only Canu assembly.
 * **Resistome Mapping:** Identifying antibiotic resistance genes using the Illumina reads to "polish" the Canu assembly.
-* **Synteny/Comparative Genomics:** Using `BLAST` or `Mauve` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
 
 ## 7. Computational Resources & Reproducibility
 * **Platform:** All analyses will be conducted on the **UPPMAX** cluster (Snowy/Rackham).
