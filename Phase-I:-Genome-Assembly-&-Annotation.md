@@ -48,7 +48,7 @@ The pipeline followed three distinct automated phases:
 2. **Trimming:** Removal of low-quality ends and adapter contamination.
 3. **Unitigging/Assembly:** Calculation of the final layout and generation of consensus sequences.
 
-## 3. Results and Metrics
+## 3. Assembly Results and Metrics
 The assembly successfully resolved the genome into 10 discrete contigs. Total assembly length is approximately 3.1 Mb, closely aligning with the biological expectations for this species.
 
 ### 3.1 Key Assembly Statistics
@@ -69,7 +69,7 @@ The primary chromosome was successfully assembled into a single 2.76 Mb contig. 
 | tig00000007 | 16,044 | 9 | Circular (Plasmid) |
 | tig00000008 | 15,428 | 21 | Circular (Plasmid) |
 
-## Genome Assembly Evaluation (QUAST)
+## 4. Genome Assembly Evaluation (QUAST)
 
 The quality and continuity of the *Enterococcus faecium* E745 de novo assembly were evaluated using **QUAST v5.3.0**. The results confirm a high-quality draft genome with excellent chromosomal continuity.
 
@@ -98,7 +98,7 @@ Initial genome size estimates for *E. faecium* are typically between 2.6 Mb and 
 ### Data Integrity
 The value of **0.00 N's per 100 kbp** indicates a "clean" assembly with no ambiguous bases or internal gaps in the consensus sequence, which is a common advantage of high-coverage PacBio long-read data processed through the Canu pipeline.
 
-## 4. Genome Annotation with Prokka
+## 5. Genome Annotation (Prokka)
 The final assembly was annotated using **Prokka v1.14.5**. The annotation successfully identified the coding sequences and RNA components of the *E. faecium* E745 genome.
 
 ## Summary Statistics
@@ -110,7 +110,7 @@ The final assembly was annotated using **Prokka v1.14.5**. The annotation succes
 | **tRNA** | 70 |
 | **tmRNA** | 1 |
 
-## Genomic Synteny Analysis
+## 6. Genomic Synteny Analysis (MummerPlot)
 
 To validate the structural integrity of the E745 assembly, a synteny analysis was performed against the reference strain *E. faecium* Aus0004 using **MUMmer v4.0.1**.
 
