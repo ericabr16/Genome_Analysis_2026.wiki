@@ -7,7 +7,7 @@ Before mapping, the E745 assembly (`E745_assembly.contigs.fasta`) was indexed us
 bwa index E745_assembly.contigs.fasta
 ```
 
-## Read Mapping (BWA MEM)
+## Read Mapping (BWA)
 
 We performed a paired-end alignment for 3 biological replicates per condition (6 samples total). We used a "piping" strategy to stream data directly from the aligner into samtools for sorting, which saved significant disk space and reduced I/O overhead.
 
@@ -15,7 +15,7 @@ Tool: BWA MEM (v0.7.17)
 
 Parameters: -t 8 (utilizing 8 CPU cores for speed)
 
-## Post-Mapping Processing
+## Post-Mapping Processing (SAMtools)
 
 To make the data usable for downstream quantification and visualization, we performed:
 
