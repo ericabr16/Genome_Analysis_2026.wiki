@@ -68,13 +68,9 @@ The quality of the raw RNA-seq data (Zhang 2017 dataset) is generally high. Prel
 
 **2. What can generate the "fails" in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?**
 
-* 
-**Causes of "Fails":** Common triggers for FastQC warnings or failures include adapter contamination (Illumina universal adapters), highly overrepresented sequences (often rRNA if depletion was incomplete), or biased k-mer content at the start of reads due to random hexamer priming during cDNA synthesis.
-
+* **Causes of "Fails":** Common triggers for FastQC warnings or failures include adapter contamination (Illumina universal adapters), highly overrepresented sequences (often rRNA if depletion was incomplete), or biased k-mer content at the start of reads due to random hexamer priming during cDNA synthesis.
 
 * **Potential Problems:** If left uncorrected, adapter sequences can lead to poor mapping rates or chimeric alignments. High levels of rRNA contamination can swamp the signal from mRNA, reducing the statistical power to detect differentially expressed genes.
-
-
 
 ---
 
@@ -111,14 +107,8 @@ Different assemblers (e.g., Flye vs. Canu) may produce different results because
 **11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?**
 K-mers are substrings of length *k* from the sequencing reads.
 
-* 
-**Small k-mer:** Better at assembly in low-coverage regions but struggles with repeats, leading to more fragmented assemblies.
-
-
-* 
-**Large k-mer:** Increases assembly contiguity by bridging repeats more effectively but requires higher coverage and is more sensitive to sequencing errors.
-
-
+* **Small k-mer:** Better at assembly in low-coverage regions but struggles with repeats, leading to more fragmented assemblies.
+* **Large k-mer:** Increases assembly contiguity by bridging repeats more effectively but requires higher coverage and is more sensitive to sequencing errors.
 
 **12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
 This step uses the redundancy in the data to fix random sequencing errors in individual reads. By aligning overlapping reads and creating a "consensus," the assembler can start with much more accurate sequences, which significantly improves the reliability of the final assembly.
@@ -139,13 +129,8 @@ An assembly generated with modern long-read (Nanopore) data is often more **cont
 
 **15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?**
 
-* 
-**Features:** Software like Prokka detects CDS (coding sequences), tRNA, rRNA, and signal peptides.
-
-
+* **Features:** Software like Prokka detects CDS (coding sequences), tRNA, rRNA, and signal peptides.
 * **Trust:** Structural features like **tRNAs and rRNAs** are highly conserved and usually more trustworthy. CDS predictions for well-characterized enzymes are reliable, but "hypothetical proteins" are less certain as they lack experimental validation.
-
-
 
 **16. How can you evaluate the quality of the obtained functional annotation?**
 Quality is evaluated by checking the percentage of genes assigned a functional name versus those labeled "hypothetical." Additionally, tools like **BUSCO** assess the presence of "universal" single-copy orthologs to check for completeness.
@@ -175,13 +160,9 @@ Generally, replicates (e.g., Serum Rep 1, 2, and 3) show very similar mapping st
 
 **22. What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
-* 
-**Distribution:** A histogram of counts per gene is typically "heavy-tailed"—most genes have low to moderate counts, while a few essential genes have extremely high counts.
-
+* **Distribution:** A histogram of counts per gene is typically "heavy-tailed"—most genes have low to moderate counts, while a few essential genes have extremely high counts.
 
 * **Expression:** Most genes in the genome are expressed at some level. While there is no absolute rule, a gene is often considered reliably "expressed" if it has at least **10 counts** across replicates.
-
-
 
 ---
 
@@ -198,17 +179,12 @@ Results are usually sorted by **Adjusted P-value** (Padj) and then by **Log2 Fol
 
 **26. Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 
-* 
-**Need:** Yes, to account for differences in sequencing depth and library composition between samples.
-
-
-* 
-**DESeq2:** It performs internal normalization using the "median of ratios" method, which makes samples comparable without needing manual scaling.
-
-
+* **Need:** Yes, to account for differences in sequencing depth and library composition between samples.
+* **DESeq2:** It performs internal normalization using the "median of ratios" method, which makes samples comparable without needing manual scaling.
 
 **27. What would you do to increase the statistical power of your expression analysis?**
 The most effective way to increase power is to **increase the number of biological replicates**. Additionally, ensuring deep sequencing coverage and using stringent quality control to remove "noisy" reads also helps.
+
 ## Screenshots from ResFinder Output
 <img width="1792" height="763" alt="image" src="https://github.com/user-attachments/assets/70afaa89-d32c-4afc-a340-9bb5fc5cc5dd" />
 <img width="1791" height="505" alt="image" src="https://github.com/user-attachments/assets/b7067c7e-1d65-4f22-809f-256e60c27aed" />
