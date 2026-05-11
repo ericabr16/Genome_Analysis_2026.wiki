@@ -10,8 +10,30 @@ The assembly utilized Canu v2.3, which employs an Overlap-Layout-Consensus (OLC)
 * **Memory Allocation:** 30 GB
 * **Processor Threads:** 4
 * **Walltime:** 03:00:00 (Actual runtime: ~01:10:00)
-* **Software Dependencies:** * Canu/2.3-GCCcore-13.3.0-Java-17
+* **Software Dependencies:** 
+    * Canu/2.3-GCCcore-13.3.0-Java-17
     * SAMtools/1.22.1-GCC-13.3.0
+
+### SLURM
+```#!/bin/bash
+#SBATCH -A uppmax2026-1-61
+#SBATCH -M pelle
+#SBATCH -n 4
+#SBATCH -t 03:00:00
+#SBATCH -J canu_embr16
+#SBATCH --mem=30G
+#SBATCH -o /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/canu_%j.out
+#SBATCH -e /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/canu_%j.err
+
+module load canu/2.3-GCCcore-13.3.0-Java-17
+module load SAMtools/1.22.1-GCC-13.3.0
+
+canu -p E745_assembly -d /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/output \ genomeSize=2.8m \
+useGrid=false \
+bamOutput=false \
+-pacbio /proj/uppmax2026-1-61/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/*.fastq.gz \
+     maxThreads=4 maxMemory=30g
+```
 
 ### 1.2 Pipeline Parameters
 The assembly was initiated with a genome size estimate of 2.8 Mb. To ensure compatibility with the cluster environment and bypass non-essential dependency issues, the following flags were applied:
@@ -76,7 +98,7 @@ Initial genome size estimates for *E. faecium* are typically between 2.6 Mb and 
 ### Data Integrity
 The value of **0.00 N's per 100 kbp** indicates a "clean" assembly with no ambiguous bases or internal gaps in the consensus sequence, which is a common advantage of high-coverage PacBio long-read data processed through the Canu pipeline.
 
-## 4. Genoma Annotation with Prokka
+## 4. Genome Annotation with Prokka
 The final assembly was annotated using **Prokka v1.14.5**. The annotation successfully identified the coding sequences and RNA components of the *E. faecium* E745 genome.
 
 ## Summary Statistics
@@ -88,40 +110,15 @@ The final assembly was annotated using **Prokka v1.14.5**. The annotation succes
 | **tRNA** | 70 |
 | **tmRNA** | 1 |
 
-## Antibiotic Resistance Profile
-Analysis of the annotation reveals that *E. faecium* E745 is a **Vancomycin-Resistant Enterococcus (VRE)**. A VanA-type resistance cluster was identified on **tig00000005**, containing the following key genes:
+## Genomic Synteny Analysis
 
-* **vanA**: Vancomycin/teicoplanin A-type resistance protein.
-* **vanH**: D-specific alpha-keto acid dehydrogenase.
-* **vanX**: D-alanyl-D-alanine dipeptidase.
+To validate the structural integrity of the E745 assembly, a synteny analysis was performed against the reference strain *E. faecium* Aus0004 using **MUMmer v4.0.1**.
 
-The presence of multiple copies of the `vanA` operon suggests the resistance elements may be associated with mobile genetic elements (transposons) located on a plasmid.
+### Results Interpretation
+The resulting dot plot (shown below) confirms a high degree of sequence conservation between E745 and the reference, as evidenced by the consistent diagonal alignments.
 
-## Command Used
-```bash
-prokka --outdir /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/annotation \
-       --prefix E745_annotated \
-       --cpus 4 \
-       /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/output/E745_assembly.contigs.fasta
-```
+* **Inversions:** Several large-scale chromosomal inversions (blue lines) were identified. These structural rearrangements are characteristic of *E. faecium* and reflect the high genomic plasticity of the species.
+* **Assembly Continuity:** The "staircase" pattern of the forward alignments (purple) corresponds to the 10 contigs of the E745 assembly, showing exactly where each contig maps onto the 2.9 Mb Aus0004 chromosome.
+* **Mobile Elements:** Scattered off-diagonal matches indicate the presence of repetitive sequences, such as transposons and insertion sequences, which are likely drivers of the identified rearrangements.
 
-## 5. SLURM
-```#!/bin/bash
-#SBATCH -A uppmax2026-1-61
-#SBATCH -M pelle
-#SBATCH -n 4
-#SBATCH -t 03:00:00
-#SBATCH -J canu_embr16
-#SBATCH --mem=30G
-#SBATCH -o /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/canu_%j.out
-#SBATCH -e /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/canu_%j.err
-
-module load canu/2.3-GCCcore-13.3.0-Java-17
-module load SAMtools/1.22.1-GCC-13.3.0
-
-canu -p E745_assembly -d /proj/uppmax2026-1-61/nobackup/work/embr16/assembly/output \ genomeSize=2.8m \
-useGrid=false \
-bamOutput=false \
--pacbio /proj/uppmax2026-1-61/Genome_Analysis/1_Zhang_2017/genomics_data/PacBio/*.fastq.gz \
-     maxThreads=4 maxMemory=30g
-```
+<img width="800" height="800" alt="E745_synteny" src="https://github.com/user-attachments/assets/5464cf34-e5a6-4c6b-b144-71a1d88b8e1b" />
