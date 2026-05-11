@@ -27,14 +27,15 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 2.  **Assembly:** PacBio-only Canu assembly of the E745 genome.
 3.  **Evaluation:** Assessment of assembly quality using `QUAST` (continuity) and `BUSCO` (completeness of essential genes).
 4.  **Annotation:** Functional annotation of the assembled genome using `Prokka`.
+5.  **Synteny/Comparative Genomics:** Using `BLAST` or `MummerPlot` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
 
 ### Phase II: Transcriptome Analysis (RNA-seq)
-1.  **Synteny/Comparative Genomics:** Using `BLAST` or `MummerPlot` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
-2.  **Mapping:** Aligning RNA-seq reads from both conditions to the newly assembled E745 reference genome using `BWA`.
-3.  **Post-mapping analysis:** Using SAMtools.
-4.  **Quantification:** Generating gene counts using `HTSeq-count`.
-5.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
-6.  **Functional Enrichment:** Analyzing the biological pathways of DE genes using `rrvgo` or similar tools.
+
+1.  **Mapping:** Aligning RNA-seq reads from both conditions to the newly assembled E745 reference genome using `BWA`.
+2.  **Post-mapping analysis:** Using SAMtools.
+3.  **Quantification:** Generating gene counts using `HTSeq-count`.
+4.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
+5.  **Functional Enrichment:** Analyzing the biological pathways of DE genes using `rrvgo` or similar tools.
 
 ### Phase III: Integration & Comparison
 1.  **Tn-seq Integration:** Comparing the list of upregulated genes (RNA-seq) with the essential fitness genes (Tn-seq) provided in the paper.
@@ -55,7 +56,7 @@ I will follow the deadlines provided in the 2026 course syllabus:
 
 ## 6. Potential Future Analyses for Project Extension:
 * **Hybrid Comparison:** Run SPAdes using both Illumina and Nanopore reads to compare the contiguity of a hybrid assembly versus the PacBio-only Canu assembly.
-* **Resistome Mapping:** Identifying antibiotic resistance genes using the Illumina reads to "polish" the Canu assembly.
+* **Resistome Mapping:** Identifying antibiotic resistance genes using Resfinder.
 
 ## 7. Computational Resources & Reproducibility
 * **Platform:** All analyses will be conducted on the **UPPMAX** cluster (Snowy/Rackham).
