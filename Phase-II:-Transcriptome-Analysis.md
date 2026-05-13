@@ -129,3 +129,13 @@ The volcano plot visualizes the relationship between the magnitude of change (LF
 
 ## Interpretation
 The lack of outliers and low-count filtering suggests high-quality sequencing and sufficient read depth. The massive scale of differential expression suggests that *E. faecium* undergoes a comprehensive adaptive response, likely involving iron acquisition systems, cell wall modifications, and alternative metabolic pathways to facilitate survival in blood.
+
+# Fuctional Enrichment (rrvgo)
+
+<img width="765" height="640" alt="rrvgo_plot_1" src="https://github.com/user-attachments/assets/8873faa0-6484-4589-aaaa-0dbd78a03103" />
+
+<img width="765" height="640" alt="rrvgo_plot_2" src="https://github.com/user-attachments/assets/a0cf7da7-c9b6-4562-8da1-5c891b92b367" />
+
+<img width="765" height="640" alt="rrvgo_plot_3" src="https://github.com/user-attachments/assets/63e20719-a869-459e-8856-f03ec11acc3c" />
+
+<img width="765" height="640" alt="rrvgo_scatterplot" src="https://github.com/user-attachments/assets/414d83e1-2675-46ba-bcaf-15ae8f07f14f" />
