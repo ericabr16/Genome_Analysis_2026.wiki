@@ -86,3 +86,46 @@ The files successfully captured expression across the genome. High-abundance tra
 * **High Mapping Efficiency:** The low number of __not_aligned reads (~6.5%) indicates that the de novo assembly is a highly accurate representation of the sequenced transcripts.
 * **Feature Assignment:** The __no_feature count represents reads mapping to intergenic regions or non-coding RNAs not labeled as CDS. This is consistent with bacterial transcriptomes where compact genomes often have significant transcriptional activity in non-coding regions.
 * **Data Readiness:** The consistent file sizes and robust count distributions across all replicates confirm that the data is ready for normalization and differential expression analysis using DESeq2 in R.
+
+# Differential Expression Analysis (DESeq2)
+
+Following the quantification of gene counts, the data was imported into R for statistical analysis using the `DESeq2` package. The goal was to identify genes significantly differentially expressed (DE) in *Enterococcus faecium* when transitioned from a standard growth medium (Brain Heart Infusion - BH) to Human Serum.
+
+## Methodology
+
+### 1. Data Import and Normalization
+A metadata table was constructed to map the six replicate count files to their respective experimental conditions (3x BH, 3x Serum). The data was imported using `DESeqDataSetFromHTSeqCount`. Normalization was performed using the median-of-ratios method to account for differences in sequencing depth across samples.
+
+### 2. Statistical Testing
+The `DESeq()` function was used to estimate dispersions and fit a negative binomial generalized linear model. Differential expression was determined using a Wald test. Genes were considered significant if they met the following criteria:
+* **Adjusted P-value (Padj)** < 0.05 (applying the Benjamini-Hochberg correction for multiple testing).
+* **Fold Change**: Analysis of Log2 Fold Changes (LFC) to determine the direction of regulation.
+
+## Results & Visualization
+
+The analysis revealed a massive transcriptomic shift, with approximately **82% of the genome** showing significant differential expression.
+
+| Category | Gene Count | Percentage |
+| :--- | :--- | :--- |
+| **Upregulated (LFC > 0)** | 1,227 | 41% |
+| **Downregulated (LFC < 0)** | 1,215 | 41% |
+| **Outliers / Low Counts** | 0 | 0% |
+
+### 1. Principal Component Analysis (PCA)
+<img width="1221" height="153" alt="Screenshot 2026-05-13 115713" src="https://github.com/user-attachments/assets/fdd02e13-4a51-49fb-b63a-208b9fbe6650" />
+
+
+The PCA plot was used to assess sample clustering and experimental variance. 
+* **Observation**: PC1 accounted for **100% of the variance**, indicating that the experimental condition (Serum vs. BH) is the primary driver of transcriptomic differences.
+* **Interpretation**: The tight clustering of replicates within groups and the extreme separation between groups confirm exceptionally high technical reproducibility and a robust biological signal.
+
+### 2. Volcano Plot
+<img width="1013" height="770" alt="Screenshot 2026-05-13 115601" src="https://github.com/user-attachments/assets/e176fe3e-dac9-4490-904d-fb4100abf729" />
+
+
+The volcano plot visualizes the relationship between the magnitude of change (LFC) and statistical significance (-Log10 Padj).
+* **Observation**: The plot shows a distinct "Y" shape with high density in both the up- and down-regulated sectors. Many genes reached the software's significance ceiling (Padj < $10^{-300}$).
+* **Interpretation**: This indicates a global metabolic and physiological "rewiring." *E. faecium* is not simply activating a few stress genes; it is fundamentally altering its expression profile to survive the complex environment of human serum.
+
+## Interpretation
+The lack of outliers and low-count filtering suggests high-quality sequencing and sufficient read depth. The massive scale of differential expression suggests that *E. faecium* undergoes a comprehensive adaptive response, likely involving iron acquisition systems, cell wall modifications, and alternative metabolic pathways to facilitate survival in blood.
