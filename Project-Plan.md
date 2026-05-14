@@ -37,7 +37,7 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 4.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
 5.  **Functional Enrichment:** Analyzing the biological pathways of DE genes using `rrvgo` or similar tools.
 
-### Phase III: Integration & Comparison
+### Phase III: Integration & Comparison (**Is this an extra analysis?**)
 1.  **Tn-seq Integration:** Comparing the list of upregulated genes (RNA-seq) with the essential fitness genes (Tn-seq) provided in the paper.
 
 ## 5. Project Schedule (Checkpoints)
