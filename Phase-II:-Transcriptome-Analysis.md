@@ -27,7 +27,7 @@ To make the data usable for downstream quantification and visualization, we perf
 
 ## Results and Interpretation
 
-To get the mapping and pairing percentages for the post-mapping processing, I ran samtools flagstat on the sorted BAM files. This utility parses the bitwise flags assigned to each alignment record by the aligner, automatically generating a summary report that explicitly states the total percentage of successfully mapped reads and the percentage of reads that met the structural criteria to be designated as properly paired.
+To get the mapping and pairing percentages for the post-mapping processing, I ran `samtools flagstat` on the sorted BAM files. This utility parses the bitwise flags assigned to each alignment record by the aligner, automatically generating a summary report that explicitly states the total percentage of successfully mapped reads and the percentage of reads that met the structural criteria to be designated as properly paired.
 
 The mapping statistics for all replicates were exceptionally high, indicating a successful experiment.
 
