@@ -15,11 +15,10 @@ By reproducing and extending the authors' bioinformatic workflow, I will investi
 Following the **Prokaryote Track** outlined in the Student Manual, the workflow is divided into two main phases:
 
 ### Phase I: Genome Assembly & Annotation
-1.  **Preprocessing:** (Not necessary for PacBio) Quality control of reads using `FastQC` and trimming/filtering with `Trimmomatic` or `Cutadapt`.
-2.  **Assembly:** PacBio-only Canu assembly of the E745 genome.
-3.  **Evaluation:** Assessment of assembly quality using `QUAST` (continuity) and `BUSCO` (completeness of essential genes).
+1.  **Assembly:** PacBio-only Canu assembly of the E745 genome.
+2.  **Evaluation:** Assessment of assembly quality using `QUAST`.
 4.  **Annotation:** Functional annotation of the assembled genome using `Prokka`.
-5.  **Synteny/Comparative Genomics:** Using `BLAST` or `MummerPlot` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
+5.  **Synteny/Comparative Genomics:** Using `MummerPlot` to compare the E745 assembly with other known *E. faecium* strains to identify clade-specific features.
 
 ### Phase II: Transcriptome Analysis (RNA-seq)
 1.  **Mapping:** Aligning RNA-seq reads from both conditions to the newly assembled E745 reference genome using `BWA`.
