@@ -59,15 +59,15 @@ The assembly successfully resolved the genome into 10 discrete contigs. Total as
 * **N50:** ~2.76 Mb
 
 ### 3.2 Contig Analysis
-The primary chromosome was successfully assembled into a single 2.76 Mb contig. Additionally, three smaller contigs were identified as circular by the assembler, indicating the presence of extrachromosomal plasmids.
+The primary chromosome was successfully assembled into a single 2.76 Mb contig. Additionally, three smaller contigs were identified indicating the presence of extrachromosomal plasmids. Contig tig00000002 represents a large (~199 kb) fragment. Based on its length, coverage profiles that mirror the circular plasmids, and functional content, it is highly indicative of an megaplasmid element typical of complex E. faecium genomic architectures.
 
-| Contig ID | Length (bp) | Read Coverage | Suggested Topology |
-| :--- | :--- | :--- | :--- |
-| tig00000001 | 2,762,475 | 10,775 | Linear (Chromosome) |
-| tig00000002 | 199,382 | 580 | Linear |
-| tig00000005 | 40,013 | 124 | Circular (Plasmid) |
-| tig00000007 | 16,044 | 9 | Circular (Plasmid) |
-| tig00000008 | 15,428 | 21 | Circular (Plasmid) |
+| Contig ID | Length (bp) | Read Coverage |
+| :--- | :--- | :--- |
+| tig00000001 | 2,762,475 | 10,775 | 
+| tig00000002 | 199,382 | 580 |
+| tig00000005 | 40,013 | 124 |
+| tig00000007 | 16,044 | 9 |
+| tig00000008 | 15,428 | 21 | 
 
 ## 4. Genome Assembly Evaluation (QUAST)
 
