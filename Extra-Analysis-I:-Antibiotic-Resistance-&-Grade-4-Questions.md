@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-As part of the genomic characterization of **Enterococcus faecium E745**, we performed an *in silico* antibiotic resistance screening using **ResFinder** (for acquired genes) and **PointFinder** (for chromosomal mutations).
+As part of the genomic characterization of **Enterococcus faecium E745**, I performed an *in silico* antibiotic resistance screening using **ResFinder** (for acquired genes) and **PointFinder** (for chromosomal mutations).
 
 The results confirm that E745 is a **Multidrug-Resistant (MDR)** strain. It possesses resistance determinants for several clinically critical antibiotics, including **Vancomycin, Ampicillin, and Ciprofloxacin**.
 
