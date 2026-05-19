@@ -27,8 +27,8 @@ Following the **Prokaryote Track** outlined in the Student Manual, the workflow 
 4.  **Differential Expression:** Statistical analysis using `DESeq2` in R to identify genes with significant fold-changes ($P_{adj} < 0.05$).
 
 ### Extra Analysis:
-1. * **Resistome Mapping:** Identifying antibiotic resistance genes using `Resfinder`.
-2. * **Functional Enrichment & Anottation:** Analyzing the biological pathways of DE genes using `rvvgo` and `EGGnog-mapper`.
+1. **Resistome Mapping:** Identifying antibiotic resistance genes using `Resfinder`.
+2. **Functional Enrichment & Anottation:** Analyzing the biological pathways of DE genes using `rvvgo` and `EGGnog-mapper`.
 
 ## 5. Project Schedule (Checkpoints)
 I will follow the deadlines provided in the 2026 course syllabus:
